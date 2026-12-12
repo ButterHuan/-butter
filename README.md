@@ -1,103 +1,58 @@
-# 宦银个人作品集
+# 宦银 · 声音作品集
 
-这是一个基于 Vite 和原生 JavaScript 构建的个人作品集网站，用于展示个人简介、教育经历、实践经历、技能、作品和联系方式。
+一个静态作品集网站，主题是「技术 + 艺术 + 文化」。四件作品按「听见 → 设计 → 记录 → 再听见」排列，每件作品都包含 **作品成品 / 设计过程 / 200 字总结**，符合课程在线作品集的提交要求。
 
-## 本地运行
+线上地址：<https://butterhuan.github.io/-butter/>
 
-```bash
-npm install
-npm run dev
-```
+## 本地预览
 
-打开浏览器访问：
-
-```text
-http://localhost:5173/
-```
-
-## 构建生产版本
+本项目是纯静态站点，无需构建：
 
 ```bash
-npm run build
+python3 -m http.server 5173
 ```
 
-预览生产构建：
+浏览器打开 <http://localhost:5173/>。若从子路径部署，请通过 `/-butter/` 路径访问，所有资源均使用相对路径。
 
-```bash
-npm run preview
-```
+## 作品结构
 
-## 内容更新
-
-主要内容集中在：
-
-```text
-src/data/portfolio.js
-```
-
-可以在这里更新：
-
-- 个人资料和简介
-- 教育背景与实践经历
-- 技能列表
-- 项目标题、介绍和标签
-- 图片、视频、音频和外部链接
-- 联系方式
-
-## 图片和视频资源
-
-本地媒体文件放在：
-
-```text
-src/images/
-```
-
-添加本地资源后，在 `src/data/portfolio.js` 中使用对应路径，例如：
-
-```js
-{
-  type: 'video',
-  src: '/src/images/我的视频.mp4'
-}
-```
-
-支持的媒体类型包括：
-
-- `image`
-- `video`
-- `audio`
-- `link`
+| 作品 | 成品 | 设计过程 | 总结 |
+|---|---|---|---|
+| 01 亚洲电影声音索引 | 8 城市交互索引 + Web Audio 合成声景 | 用户洞察 / 交互逻辑 / 关键参数 / 调试记录 | 200 字 |
+| 02 《有天会长大》声音设计 | 网页版声音方案 + 原 Keynote 过程图 | 四条声音线、通感方法、分场拟音清单 | 200 字 |
+| 03 青鸟计划短片 | 完整短片 + 独立音轨 | 电话广告叙事结构与声音分层 | 200 字 |
+| 04 丹正母子纪录片 | 完整影片 + 独立音轨 | 同期录音与歌声/环境声结构 | 200 字 |
 
 ## 项目结构
 
 ```text
-507/
-├── index.html
-├── package.json
-├── vite.config.js
-├── README.md
-└── src/
-    ├── main.js
-    ├── styles.css
-    ├── data/
-    │   └── portfolio.js
-    └── images/
+├── index.html              页面结构与全部文案
+├── src/
+│   ├── site.css            全站样式
+│   ├── site.js             交互：城市索引、声景播放、声像
+│   └── cinema-data.js      作品 01 的 8 部影片数据
+├── public/
+│   ├── video/              网页版影片（已压缩）
+│   ├── audio/              独立音轨（AAC）
+│   └── images/             Keynote 过程图
+├── .github/workflows/
+│   └── deploy.yml          GitHub Pages 部署（直接发布仓库根目录）
+└── README.md
 ```
 
-## Git 保存与提交
+## 内容更新
 
-查看修改：
+- 改作品文字、过程与 200 字总结：直接编辑 `index.html`。
+- 改作品 01 的城市与影片：`src/cinema-data.js`。
+- 改样式：`src/site.css`。
+- 换视频/音频：替换 `public/video/`、`public/audio/` 中同名文件即可，HTML 路径不变。
 
-```bash
-git status
-```
+## 部署
 
-保存 README 和网页最新修改：
+推送到 `main` 后，GitHub Actions（`deploy.yml`）会把仓库根目录发布到 GitHub Pages。根目录的 `.nojekyll` 确保静态资源不被 Jekyll 过滤。提交前请确认站点在评审期间可访问、视频可播放。
 
-```bash
-git add README.md src package.json index.html vite.config.js
-git commit -m "Update portfolio and README"
-git push origin main
-```
+## 提交前检查
 
-提交后，README 会显示在 GitHub 仓库首页，网页代码和说明也会一起保存。
+1. 打开线上链接，确认四件作品的视频与音频均可播放。
+2. 本地或在线截取完整网页截图，作为「网页快照存档」与链接一起提交。
+3. 如更新媒体文件，注意控制体积，避免页面加载过慢。

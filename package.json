@@ -1,19 +1,10 @@
 {
-  "name": "portfolio-dynamic-site",
-  "private": true,
+  "name": "yinhuan-sound-portfolio",
   "version": "1.0.0",
-  "type": "module",
+  "private": true,
+  "description": "Static portfolio site for Yinhuan, recordist and sound designer.",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
-  },
-  "devDependencies": {
-    "vite": "^5.4.10"
-  },
-  "dependencies": {
-    "leaflet": "^1.9.4",
-    "topojson-client": "^3.1.0",
-    "world-atlas": "^2.0.2"
+    "dev": "python3 -m http.server 5173",
+    "start": "python3 -m http.server 5173"
   }
 }

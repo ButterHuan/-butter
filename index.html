@@ -1,23 +1,218 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="一张以电影和声音为线索的亚洲地图，在城市之间聆听电影。"
-    />
-    <meta name="theme-color" content="#f2f0e9" />
-    <title>亚洲电影声音地图 / CINEMA, IN STEREO</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
-      rel="stylesheet"
-    />
-    <script type="module" src="/src/cinema.js"></script>
-  </head>
-  <body>
-    <div id="app"></div>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="宦银的声音作品集：以聆听为方法，连接技术、艺术与文化。包含电影声音索引、短片声音设计、纪录片同期录音等作品。" />
+  <meta name="theme-color" content="#f2f0e9" />
+  <title>宦银 · 声音作品集 | 技术 · 艺术 · 文化</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/site.css" />
+  <script type="module" src="./src/site.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <a class="brand" href="#top" aria-label="回到首页">
+        <span class="brand-mark">耳</span>
+        <span class="brand-text">FIELD NOTES<br /><i>IN SOUND</i></span>
+      </a>
+      <nav class="nav" aria-label="作品导航">
+        <a href="#work-atlas">01 声音索引</a>
+        <a href="#work-growup">02 声音设计</a>
+        <a href="#work-qingniao">03 短片</a>
+        <a href="#work-danzheng">04 纪录片</a>
+        <a href="#about">关于</a>
+      </nav>
+      <div class="head-status"><span class="dot"></span> STEREO / 2026</div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">PORTFOLIO / 宦银 / RECORDIST & SOUND DESIGNER</p>
+        <h1 id="hero-title">以聆听为方法，<br /><em>让技术、艺术与文化彼此听见。</em></h1>
+        <p class="hero-lead">从现场的一支枪麦，到一部短片的声场，再到一座城市的声音索引。四件作品沿着「听见 → 设计 → 记录 → 再听见」的路径展开，回应课程对视听专业度与作品间逻辑关联的强调。</p>
+        <div class="hero-meta"><span>04 件作品</span><span>02 段完整影像</span><span>08 座城市</span><span>01 条声音旅程</span></div>
+        <a class="hero-cta" href="#work-atlas">向下聆听 <span>↓</span></a>
+      </section>
+
+      <section class="thread" aria-label="作品逻辑关系">
+        <div class="thread-title"><span>作品之间的线</span><small>WORKS / THREAD</small></div>
+        <ol class="thread-list">
+          <li><b>01</b><span>把电影与城市转成可听的索引</span></li>
+          <li><b>02</b><span>把剧本转成可执行的声音方案</span></li>
+          <li><b>03</b><span>把一通电话转成短片的情绪结构</span></li>
+          <li><b>04</b><span>把草原上的歌声转成乡愁的载体</span></li>
+        </ol>
+      </section>
+
+      <!-- WORK 01 -->
+      <section id="work-atlas" class="work work-atlas" aria-labelledby="atlas-title">
+        <div class="work-head">
+          <span class="work-no">作品 01 / INTERACTIVE INDEX</span>
+          <h2 id="atlas-title">亚洲电影声音索引 <small>CINEMA, IN STEREO</small></h2>
+          <p>一张不绘制国界的聆听索引：以城市为节点，以影片为文本，以合成声景为入口。</p>
+        </div>
+        <div class="atlas-grid">
+          <div class="atlas-left">
+            <div class="atlas-bar"><span>城市索引 <b>01 — 08</b></span><span>点击城市 · 戴上耳机</span></div>
+            <div id="city-grid" class="city-grid" role="list" aria-label="城市选择"></div>
+            <div class="atlas-note">本作品为声音索引示意图，不呈现标准地图边界与地名标注。</div>
+          </div>
+          <aside class="listening" aria-live="polite">
+            <div class="listen-top"><span>正在聆听 <b id="film-index">01</b></span><span class="live"><i></i> SOUND POSTCARD</span></div>
+            <div class="film-meta"><span id="film-city"></span><span id="film-year"></span></div>
+            <h3 id="film-title"></h3>
+            <p id="film-original" class="film-original"></p>
+            <p id="film-note" class="film-note"></p>
+            <div class="credits"><span>导演 <b id="film-director"></b></span><span>音乐 <b id="film-composer"></b></span></div>
+            <div class="console" id="console">
+              <div class="console-row"><div><span class="console-label">原创合成试听</span><b id="sound-title"></b></div><button id="play" type="button" aria-label="播放原创合成试听"><span id="play-icon">▶</span></button></div>
+              <div class="wave"><div class="wave-bars" id="wave-bars"></div><div class="wave-progress"></div></div>
+              <p id="sound-desc" class="sound-desc"></p>
+              <label class="pan"><span>声像</span><input id="pan" type="range" min="-100" max="100" value="0" aria-label="左右声像" /><b id="pan-value">C</b></label>
+              <p class="rights">原创声景演示，不含影片原声 · 建议使用耳机</p>
+            </div>
+            <div class="film-nav"><button id="prev" type="button">←</button><span>沿声音继续旅行</span><button id="next" type="button">→</button></div>
+          </aside>
+        </div>
+        <div class="process">
+          <h4>设计过程 <small>DESIGN PROCESS</small></h4>
+          <div class="process-grid">
+            <div><b>用户洞察</b><p>观影时我们记得城市，却很少记得一座城市的声音。声音学习者需要一个把影像、地域与听感连起来的入口。</p></div>
+            <div><b>交互逻辑</b><p>选择城市 → 阅读影片与导演/音乐信息 → 播放 16 秒声景 → 用声像滑杆移动声音位置 → 上下切换下一站。</p></div>
+            <div><b>关键参数</b><p>8 座城市 / 8 部影片；3 组振荡器 + 低通噪声；播放 16 秒后自动停止；声像 -100 至 +100 对应左右声道。</p></div>
+            <div><b>调试记录</b><p>因合规与体积原因移除第三方地图底图，改为非地图式索引；音频须由用户点击触发以符合浏览器自动播放策略；字体设置本地降级。</p></div>
+          </div>
+        </div>
+        <div class="summary"><b>200 字总结</b><p>《亚洲电影声音索引》把八座城市、八部电影与八段声景并置为一条可听的旅程。创作起点是我在录音学习与观影中反复遇到的断层：我们记得城市，却很少记得一座城市的声音。作品以城市为节点、影片为文本、合成声景为入口，观众点击即可在影像、文字与聆听之间切换。声音部分使用 Web Audio 的三振荡器加低通噪声构成，基频取自每部影片的情绪基调，声像滑杆让左右耳成为叙事的一部分。设计上刻意不绘制标准地图，而以编辑式索引呈现，既回应课程对技术、艺术与文化关联的强调，也避免地理边界表达的风险。它最终是一件可以被点开、被听见、被移动的作品。</p></div>
+      </section>
+
+      <!-- WORK 02 -->
+      <section id="work-growup" class="work" aria-labelledby="growup-title">
+        <div class="work-head">
+          <span class="work-no">作品 02 / SOUND DESIGN DOCUMENT</span>
+          <h2 id="growup-title">《有天会长大》声音设计 <small>KEY CASE</small></h2>
+          <p>以纪实叙事为总基调，把剧本拆成可录音、可拟音、可执行的声音清单。</p>
+        </div>
+        <div class="case-layout">
+          <div class="case-visual"><img src="./public/images/process-style.jpg" alt="整体声音风格纪实叙事的结构图" loading="lazy" /><p class="cap">图 1 / 整体声音风格：以「声音设计」为中心，向环境、音效、语言、音乐四条线展开。</p></div>
+          <div class="case-text">
+            <h3>成品：一份可浏览的声音方案</h3>
+            <p>原本以 Keynote 呈现的声音阐述，在这里被转译成网页：保留整体风格图、音效策略、语言处理、音乐参考与分场补录清单。评审可直接在线浏览，无需下载幻灯片。</p>
+            <div class="mini-gallery">
+              <img src="./public/images/process-sfx.jpg" alt="音效写实策略页面截图" loading="lazy" />
+              <img src="./public/images/process-smell.jpg" alt="听觉嗅觉通感页面截图" loading="lazy" />
+              <img src="./public/images/process-voice.jpg" alt="语言处理页面截图" loading="lazy" />
+            </div>
+          </div>
+        </div>
+        <div class="process">
+          <h4>设计过程 <small>DESIGN PROCESS</small></h4>
+          <div class="process-grid">
+            <div><b>用户洞察</b><p>声音部门需要的不是形容词，而是一张能让录音、配音、拟音、剪辑同时执行的清单。</p></div>
+            <div><b>结构与方法</b><p>整体风格 → 环境/音效 → 语言 → 音乐参考 → 分场补录。用「听觉—嗅觉通感」把网吧泡面味、跑道橡胶味、炉火烟味转译为声音质感。</p></div>
+            <div><b>关键参数</b><p>每场至少留 1 分钟无噪声环境声；动作声以杆收为主，记录距离、轻重与地面材质；语言优先枪麦保留空间感，小蜜蜂注意衣物摩擦。</p></div>
+            <div><b>调试记录</b><p>与美术部门协商添加可发声道具；第一场与最后一场用秒针声首尾呼应；版权音乐仅作参考，不进入成片。</p></div>
+          </div>
+          <div class="foley">
+            <img src="./public/images/process-foley.jpg" alt="分场补录与拟音声音汇总" loading="lazy" />
+            <img src="./public/images/process-music.jpg" alt="旁白与配乐参考页面" loading="lazy" />
+            <p class="cap">图 2–3 / 分场补录清单与音乐参考页，声音被细化到「钟秒针、婴儿咿呀、快门按键、笔尖触碰画纸」。</p>
+          </div>
+        </div>
+        <div class="summary"><b>200 字总结</b><p>《有天会长大》声音设计以纪实叙事为总基调，围绕一个普通家庭的日常与离别展开。我把声音分成环境、动作、语言、音乐四条线：环境声负责建立空间，动作声以杆收为主保留距离、轻重与材质信息，语言优先用枪麦保留空间感，音乐只作参考而不越界。设计过程中，我用听觉—嗅觉通感作为方法，把网吧的泡面味、跑道橡胶味、炉火烟味转译为可听的质感，并与美术部门协商添加能发声的道具。每场戏至少留一分钟无噪声环境声，拟音按场次列成清单，从秒针、婴儿咿呀到快门与笔尖，逐项对应画面。作品试图证明，克制而准确的声音不是画面的附属，而是让记忆获得重量的方式。</p></div>
+      </section>
+
+      <!-- WORK 03 -->
+      <section id="work-qingniao" class="work" aria-labelledby="qingniao-title">
+        <div class="work-head">
+          <span class="work-no">作品 03 / SHORT FILM</span>
+          <h2 id="qingniao-title">《青鸟计划》短片 <small>SOUND & EDIT</small></h2>
+          <p>一通维修公司电话，把家庭里说不出口的歉意一点点修好。</p>
+        </div>
+        <div class="media-block">
+          <video controls preload="metadata" playsinline aria-label="播放青鸟计划短片"><source src="./public/video/qingniao.mp4" type="video/mp4" />您的浏览器不支持视频播放。</video>
+          <div class="media-side">
+            <span class="media-label">成品 / FILM</span>
+            <p>完整短片，约 6 分 31 秒。网页版为压缩后的可播放版本，保留完整对白与关键声效。</p>
+            <audio controls preload="metadata" src="./public/audio/qingniao.m4a" aria-label="播放青鸟计划短片音轨"></audio>
+            <p class="cap">独立音轨 / AAC · 便于单独聆听声音设计。</p>
+          </div>
+        </div>
+        <div class="process">
+          <h4>设计过程 <small>DESIGN PROCESS</small></h4>
+          <div class="process-grid">
+            <div><b>用户洞察</b><p>短片的戏剧张力不在动作，而在电话两端的停顿。声音要替角色说出他们没有直接说出口的话。</p></div>
+            <div><b>叙事结构</b><p>电视广告 0:00–0:42 → 来电 0:49 → 委托 1:15 → 盘子与烟灰缸 2:00–3:20 → 小鸟 4:34 → 道歉 5:10。广告人声作为全片时间刻度反复出现。</p></div>
+            <div><b>关键参数</b><p>片长 6:31；电话声以窄带质感与房间声区分；前半段宽松房间混响制造荒诞安慰感，后半段声场逐渐收窄，留下呼吸与细小拟音。</p></div>
+            <div><b>调试记录</b><p>原始素材 161 MB，转码为网页可播放版本；调整广告段与人声段音量比例，避免循环广告盖过对白；保留电话接通前的静默。</p></div>
+          </div>
+        </div>
+        <div class="summary"><b>200 字总结</b><p>《青鸟计划》短片以一通维修公司电话作为叙事引擎。声音设计上，我把电视广告的循环人声处理成全片的时间刻度，再让来电、沉默与交谈逐级剥开人物的孤独。前半段用宽松的房间混响与柔和音色制造荒诞的安慰感，后半段随着「修好一只小鸟」的请求出现，声场逐渐收窄，留下呼吸与细小拟音。片长六分三十一秒，网页版保留完整对白与关键声效，另附音轨便于单独聆听。创作中我反复调整电话频响与噪声门限，让远距通话的质感既真实又不遮蔽情绪。这件作品关注的是：当修复的对象从盘子、烟灰缸变成一只无法飞行的小鸟，声音如何替角色说出难以启齿的歉意。</p></div>
+      </section>
+
+      <!-- WORK 04 -->
+      <section id="work-danzheng" class="work" aria-labelledby="danzheng-title">
+        <div class="work-head">
+          <span class="work-no">作品 04 / DOCUMENTARY</span>
+          <h2 id="danzheng-title">《华彩追月夜》丹正母子篇 <small>FIELD RECORDING</small></h2>
+          <p>青海贵南的风、牛羊、歌声与想家的人，构成一条持续的空间线索。</p>
+        </div>
+        <div class="media-block reverse">
+          <video controls preload="metadata" playsinline aria-label="播放丹正母子纪录片"><source src="./public/video/danzheng.mp4" type="video/mp4" />您的浏览器不支持视频播放。</video>
+          <div class="media-side">
+            <span class="media-label">成品 / DOCUMENTARY</span>
+            <p>完整纪录片，约 9 分 44 秒。同期声优先，保留草原环境的宽度与歌声的自然进入。</p>
+            <audio controls preload="metadata" src="./public/audio/danzheng.m4a" aria-label="播放丹正母子纪录片音轨"></audio>
+            <p class="cap">独立音轨 / AAC · 可单独聆听现场录音与歌声。</p>
+          </div>
+        </div>
+        <div class="process">
+          <h4>设计过程 <small>DESIGN PROCESS</small></h4>
+          <div class="process-grid">
+            <div><b>用户洞察</b><p>这不是一首歌的 MV，而是「想家」这件事如何被听见。歌声是入口，环境才是叙事的底色。</p></div>
+            <div><b>声音结构</b><p>自述 → 想家 → 歌声 → 农活 → 父亲 → 过节 → 《乌兰巴托的夜》。用歌声与风声的交替呼吸组织段落，避免用配乐替观众感动。</p></div>
+            <div><b>关键参数</b><p>片长 9:44；同期录制尽量保留环境宽度；母亲的歌声先从远处进入，再随情绪推进靠近麦克风；草原环境声包括风、羊群、割麦与牛铃声。</p></div>
+            <div><b>调试记录</b><p>原始 MOV 738 MB，转码为网页可播放版本；对白与歌声做音量平衡，避免字幕转写覆盖原声；独立音轨保留现场动态。</p></div>
+          </div>
+        </div>
+        <div class="summary"><b>200 字总结</b><p>《华彩追月夜·丹正母子篇》记录青海贵南的丹正与母亲更藏卓玛。我的工作重心是让声音成为「想家」的载体：草原的风、牛羊咀嚼、割麦与歌声共同构成一条持续的空间线索。同期录制时尽量保留环境的宽广度，让母亲的歌声从远处进入，再随情绪推进靠近麦克风；剪辑时用歌声与风声的交替呼吸来组织段落，避免用配乐替观众感动。片中那句「天黑了我想家，想羊，想牛」是全片的声学中心，后续的《乌兰巴托的夜》则把私人思念扩散为共同的乡愁。网页版提供完整影片与独立音轨，希望观众先闭上眼睛听见草原，再看见它。</p></div>
+      </section>
+
+      <section id="about" class="about" aria-labelledby="about-title">
+        <div class="about-head">
+          <span class="about-kicker">AUTHOR / SOUND RECORDIST</span>
+          <h2 id="about-title">从现场聆听，<em>到作品完成。</em></h2>
+          <p>录音艺术背景，持续探索同期录音、影视声音与声音叙事。这些经历和原始声音，是上面四件作品背后的个人注脚。</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-card">
+            <h3>宦银</h3>
+            <p class="about-sub">香港 · 录音艺术 / 声音创作者</p>
+            <p>关注影视声音、现场录音与音频后期，能够从声音方案、同期录制到后期编辑协同完成项目，也持续参与内容策划与传播。</p>
+            <div class="about-stats"><span><b>10+</b>参与项目</span><span><b>300万+</b>短剧累计播放</span><span><b>30万+</b>内容浏览</span></div>
+          </div>
+          <div class="about-card">
+            <h3>经历</h3>
+            <div class="career"><span>2026 — 2027</span><p><b>艺术科技与商业 · 硕士</b><br />香港岭南大学。关注艺术与科技、设计思维、跨文化交流与艺术市场。</p></div>
+            <div class="career"><span>2022 — 2026</span><p><b>录音艺术 · 本科</b><br />浙江传媒学院。学习录音声学、同期录音、电影声音设计、音频调控与视听语言。</p></div>
+            <div class="career"><span>2024 — 2025</span><p><b>短剧声音部门负责人</b><br />设计声音方案，协调同期录音、配音与后期编辑；参与十余部作品，累计播放量 300 万+。</p></div>
+            <div class="career"><span>2023</span><p><b>纪录片录音师 · 北京时差岛文化</b><br />独立规划并执行现场录音，参与后期音频编辑与导演调整，完成纪录片公映。</p></div>
+          </div>
+          <div class="about-card">
+            <h3>工具与联系</h3>
+            <p class="tools">Pro Tools · Logic Pro · Audition · DaVinci Resolve · Premiere Pro</p>
+            <p>本网站由技术、艺术与文化实践共同构成：前端为原生 HTML / CSS / JavaScript，声音使用 Web Audio API，影像为现场与后期作品。</p>
+            <p class="contact">邮箱：yinhuan@ln.hk</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><span>FIELD NOTES IN SOUND</span><span>技术 · 艺术 · 文化</span><span>© 2026 宦银</span></footer>
+  </div>
+</body>
 </html>
